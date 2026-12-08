@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صوتك – منصة البلاغات المدرسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#38b2a6;--teal2:#8ed3c2;--dark:#2e6a3e;--orange:#f08a24;--red:#e0543f;--ink:#1f3b36;--card:#ffffffee;--line:#d9ebe5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:'Cairo',system-ui,sans-serif;color:var(--ink);background:#dff0ea}
+body{display:flex;align-items:center;justify-content:center}
+#phone{position:relative;width:100%;max-width:430px;height:100vh;height:100dvh;max-height:900px;background:linear-gradient(170deg,var(--teal) 0%,var(--teal2) 100%);overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:500px){#phone{border-radius:36px;border:8px solid #1b2b28;box-shadow:0 20px 60px #0004;height:min(900px,96vh)}}
+.screen{display:none;flex:1;flex-direction:column;overflow-y:auto;padding:18px 18px 24px;animation:fade .25s}
+.screen.on{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{margin:0}
+.center{align-items:center;justify-content:center;text-align:center}
+.logo{font-size:44px;font-weight:800;color:#fff;letter-spacing:1px;text-shadow:0 2px 6px #0003}
+.sub{color:#fff;font-weight:600}
+.mega{font-size:120px;line-height:1;filter:drop-shadow(0 8px 10px #0003);margin:20px 0}
+.btn{border:0;border-radius:14px;padding:13px 18px;font:700 16px 'Cairo';cursor:pointer;width:100%;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.white{background:#fff;color:var(--dark)}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.orange{background:var(--orange);color:#fff}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff8}
+.btn.sm{width:auto;padding:8px 14px;font-size:14px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 4px 14px #0001}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 4px;color:#fff}
+.card label{color:var(--ink)}
+input,select,textarea{width:100%;border:2px solid transparent;border-radius:12px;padding:11px 12px;font:600 15px 'Cairo';background:#fff;color:var(--ink);outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--dark)}
+textarea{min-height:90px;resize:vertical}
+.err{background:#fff3e0;color:#9a4b00;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;display:none}
+.err.on{display:block}
+.link{background:none;border:0;color:#fff;font:700 14px 'Cairo';text-decoration:underline;cursor:pointer;padding:6px}
+.top{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;color:#fff}
+.top h2{flex:1;font-size:19px}
+.icon{background:#ffffff40;border:0;color:#fff;border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer;position:relative}
+.dot{position:absolute;top:-4px;left:-4px;background:var(--red);color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;line-height:18px;padding:0 4px}
+.role{background:#fff;border-radius:18px;padding:18px 10px;font:800 20px 'Cairo';color:var(--ink);border:0;cursor:pointer;flex:1;box-shadow:0 6px 16px #0002}
+.role .em{display:block;font-size:56px;margin-bottom:6px}
+.opts{display:flex;gap:8px}
+.opt{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;text-align:center;font-weight:700;font-size:14px;cursor:pointer}
+.opt.sel{border-color:var(--dark);background:#e6f4ea;color:var(--dark)}
+.opt.p-low.sel{border-color:#4caf50;background:#e8f5e9}
+.opt.p-mid.sel{border-color:var(--orange);background:#fff3e0;color:#a85a00}
+.opt.p-high.sel{border-color:var(--red);background:#fdeae6;color:#b3341f}
+.nav{display:flex;background:#fff;margin:0 -18px -24px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));position:sticky;bottom:-24px;box-shadow:0 -4px 14px #0002}
+.nav button{flex:1;border:0;background:none;font:700 11px 'Cairo';color:#7a948d;padding:6px 0;cursor:pointer}
+.nav button b{display:block;font-size:20px;margin-bottom:2px}
+.nav button.on{color:var(--dark)}
+.grow{flex:1}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat div{background:#fff;border-radius:14px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--dark)}
+.stat span{font-size:12px;font-weight:700;color:#5b7a72}
+.badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800}
+.s-rev{background:#fff3e0;color:#a85a00}.s-proc{background:#e3f0ff;color:#1d5fa8}.s-done{background:#e0f5e6;color:#1e7a3a}
+.pri-high{color:var(--red)}.pri-mid{color:var(--orange)}.pri-low{color:#3d9a4f}
+.item{background:#fff;border-radius:16px;padding:12px;cursor:pointer;box-shadow:0 3px 8px #0001}
+.item small{color:#6b8780;font-weight:600}
+.big{font-size:44px;font-weight:800;color:var(--dark);letter-spacing:2px;background:#e6f4ea;border-radius:14px;padding:6px 14px;display:inline-block}
+.otp{display:flex;gap:10px;justify-content:center;direction:ltr}
+.otp input{width:56px;text-align:center;font-size:24px;padding:12px 0}
+.hint{background:#ffffff55;border-radius:12px;padding:8px 12px;color:#fff;font-size:13px;font-weight:700}
+.tgl{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.sw{width:48px;height:28px;border-radius:99px;background:#c5d6d1;position:relative;cursor:pointer;border:0;flex:none}
+.sw::after{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--dark)}.sw.on::after{right:23px}
+.bar{height:10px;border-radius:9px;background:#e4efeb;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.toast{position:absolute;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#1b2b28;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;transition:.3s;z-index:9;white-space:nowrap}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.file{font-size:13px;color:#5b7a72;font-weight:600;margin-top:4px}
+.tl{display:flex;gap:6px;margin-top:6px}
+.tl i{flex:1;height:6px;border-radius:9px;background:#d5e4df}.tl i.on{background:var(--dark)}
+</style>
+</head>
+<body>
+<div id="phone">
+
+<!-- 1. البداية -->
+<section class="screen center on" id="s-splash">
+  <div class="logo">صوتك</div>
+  <div class="mega">📢</div>
+  <p class="sub">منصة البلاغات والملاحظات المدرسية</p>
+  <div style="height:20px"></div>
+  <button class="btn white" style="max-width:220px" onclick="go('s-role')">ابدأ الآن</button>
+</section>
+
+<!-- 2. من أنت؟ -->
+<section class="screen center" id="s-role">
+  <div class="logo" style="font-size:34px">صوتك</div>
+  <h2 style="color:#fff;margin:18px 0 18px;font-size:28px">من أنت؟</h2>
+  <div class="row" style="width:100%;align-items:stretch">
+    <button class="role" onclick="pickRole('student')"><span class="em">👩‍🎓</span>الطالبة</button>
+    <button class="role" onclick="pickRole('staff')"><span class="em">👩‍💼</span>الوكيلة</button>
+  </div>
+  <p class="sub" style="margin-top:18px">اضغطي على مربع لتسجيل الدخول</p>
+</section>
+
+<!-- 3. الترحيب: دخول أو إنشاء حساب -->
+<section class="screen center" id="s-welcome">
+  <div class="logo" style="font-size:34px">صوتك</div>
+  <h2 style="color:#fff;margin:14px 0 4px" id="welcomeTitle">مرحبًا</h2>
+  <p class="sub" style="margin:0 0 22px">اختاري: تسجيل الدخول أو إنشاء حساب</p>
+  <div class="stack" style="width:100%">
+    <button class="btn dark" onclick="go('s-login')">تسجيل الدخول (لديّ حساب)</button>
+    <button class="btn white" onclick="startRegister()">إنشاء حساب جديد</button>
+    <button class="link" onclick="go('s-role')">رجوع</button>
+  </div>
+</section>
+
+<!-- 4. تسجيل الدخول -->
+<section class="screen" id="s-login">
+  <div class="top"><button class="icon" onclick="go('s-welcome')">→</button><h2>تسجيل الدخول</h2></div>
+  <div class="stack">
+    <div><label>الرقم الدراسي / الوظيفي أو البريد</label><input id="l-id" autocomplete="username" placeholder="مثال: 1001"></div>
+    <div><label>كلمة المرور</label><input id="l-pass" type="password" autocomplete="current-password" placeholder="••••"></div>
+    <div class="err" id="l-err">البيانات غير صحيحة. أعيدي المحاولة، أو اضغطي «نسيت كلمة المرور؟»</div>
+    <button class="btn dark" onclick="doLogin()">دخول</button>
+    <button class="link" onclick="forgot()">نسيت كلمة المرور؟</button>
+    <div class="hint" id="l-hint"></div>
+    <button class="link" onclick="startRegister()">ليس لديك حساب؟ سجلي الآن</button>
+  </div>
+</section>
+
+<!-- 5. إنشاء حساب -->
+<section class="screen" id="s-register">
+  <div class="top"><button class="icon" onclick="go('s-welcome')">→</button><h2 id="regTitle">إنشاء حساب</h2></div>
+  <div class="stack" id="regForm"></div>
+</section>
+
+<!-- 6. التحقق -->
+<section class="screen center" id="s-verify">
+  <h2 style="color:#fff;font-size:26px">التحقق من الحساب</h2>
+  <p class="sub">أدخلي الرمز المرسل إلى البريد الإلكتروني</p>
+  <div class="otp" id="otp"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
+  <div class="hint" id="otpHint" style="margin:14px 0"></div>
+  <div class="card" style="text-align:right;width:100%;font-size:13px;margin-bottom:12px">
+    <b>الشروط والأحكام:</b> تُعامل بلاغاتك بسرية تامة، وخيار «مجهولة» يخفي هويتك عن الإدارة. يُمنع إرسال ألفاظ غير لائقة أو بلاغات وهمية وقد يؤدي ذلك لحظر الحساب.
+    <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="agree" style="width:20px;height:20px"> أوافق على الشروط وسياسة الخصوصية وضمان سرية البلاغات</label>
+  </div>
+  <div class="err" id="v-err" style="width:100%;margin-bottom:10px"></div>
+  <div class="stack" style="width:100%">
+    <button class="btn orange" onclick="resendOtp()">إعادة إرسال الرمز</button>
+    <button class="btn red" onclick="confirmOtp()">تأكيد وإنشاء الحساب</button>
+  </div>
+</section>
+
+<!-- ============ مسار الطالبة ============ -->
+<section class="screen" id="s-home">
+  <div class="top"><h2 id="homeHello">الواجهة الرئيسية</h2><button class="icon" onclick="go('s-notif')">🔔<span class="dot" id="nDot1" style="display:none"></span></button></div>
+  <div class="stat" id="homeStat"></div>
+  <div class="stack" style="margin-top:14px">
+    <button class="btn dark" onclick="openNewReport()">＋ بلاغ جديد</button>
+    <button class="btn white" onclick="go('s-suggest')">💡 صندوق المقترحات</button>
+    <button class="btn white" onclick="go('s-track')">📋 متابعة الحالات</button>
+  </div>
+  <h3 style="color:#fff;margin:18px 0 8px;font-size:16px">آخر بلاغاتي</h3>
+  <div class="stack" id="homeRecent"></div>
+  <div class="grow"></div>
+  <div class="nav" data-nav="student"></div>
+</section>
+
+<section class="screen" id="s-new">
+  <div class="top"><button class="icon" onclick="go('s-home')">→</button><h2>إضافة بلاغ جديد</h2></div>
+  <div class="stack">
+    <div class="card stack">
+      <div><label>وصف المشكلة *</label><textarea id="n-desc" placeholder="اكتبي المشكلة بوضوح…"></textarea></div>
+      <div><label>نوع المشكلة *</label>
+        <select id="n-type"><option value="">اختاري النوع…</option><option>تقنية</option><option>تعليمية</option><option>مرافق</option></select></div>
+      <div><label>موقع المشكلة داخل المبنى *</label><select id="n-loc"></select></div>
+      <div class="row"><div><label>التاريخ</label><input type="date" id="n-date"></div><div><label>الوقت</label><input type="time" id="n-time"></div></div>
+      <div><label>إرفاق صورة أو تسجيل صوتي (اختياري)</label><input type="file" id="n-file" accept="image/*,audio/*"><div class="file" id="n-fileName"></div></div>
+    </div>
+    <div class="card"><label>هوية المرسلة</label>
+      <div class="opts"><div class="opt sel" id="id-name" onclick="setIdent(false)">👤 إرسال باسمي</div><div class="opt" id="id-anon" onclick="setIdent(true)">🕶️ إرسال بمجهول</div></div>
+      <div class="file">عند اختيار «مجهول» تُشفَّر هويتك وتظهر للإدارة «مجهولة».</div></div>
+    <div class="card"><label>مستوى الأهمية</label>
+      <div class="opts"><div class="opt p-low sel" data-p="منخفض" onclick="setPri(this)">منخفض</div><div class="opt p-mid" data-p="متوسط" onclick="setPri(this)">متوسط</div><div class="opt p-high" data-p="عالي" onclick="setPri(this)">عالي</div></div></div>
+    <div class="err" id="n-err"></div>
+    <button class="btn dark" onclick="submitReport()">➤ إرسال البلاغ</button>
+  </div>
+</section>
+
+<section class="screen center" id="s-done">
+  <h2 style="color:#fff;font-size:26px;margin-bottom:16px">تم إرسال البلاغ بنجاح</h2>
+  <div class="card" style="width:100%"><div style="font-weight:700">رقمك المرجعي:</div><div class="big" id="refNo" style="margin:10px 0">—</div></div>
+  <div style="height:18px"></div>
+  <div class="stack" style="width:100%">
+    <button class="btn white" onclick="go('s-track')">متابعة حالة البلاغ</button>
+    <button class="btn ghost" onclick="go('s-home')">العودة للرئيسية</button>
+  </div>
+</section>
+
+<section class="screen" id="s-suggest">
+  <div class="top"><button class="icon" onclick="go('s-home')">→</button><h2>بنك المقترحات</h2></div>
+  <div class="card stack">
+    <div><label>فكرتك للإدارة</label><textarea id="sg-text" placeholder="اكتبي اقتراحك…"></textarea></div>
+    <div><label>التصنيف</label><select id="sg-cat"><option>تعليمية</option><option>تقنية</option><option>مرافق</option><option>أنشطة</option></select></div>
+    <div class="tgl"><span style="font-weight:700">إرسال بشكل مجهول</span><button class="sw" id="sg-anon" onclick="this.classList.toggle('on')"></button></div>
+    <div class="err" id="sg-err"></div>
+    <button class="btn dark" onclick="sendSuggestion()">إرسال الاقتراح</button>
+  </div>
+  <h3 style="color:#fff;margin:16px 0 8px;font-size:16px">اقتراحاتي</h3>
+  <div class="stack" id="mySug"></div>
+</section>
+
+<section class="screen" id="s-track">
+  <div class="top"><button class="icon" onclick="go('s-home')">→</button><h2>متابعة الحالات</h2></div>
+  <input id="t-q" placeholder="🔎 ابحثي برقم البلاغ أو الوصف" oninput="renderTrack()" style="margin-bottom:12px">
+  <div class="stack" id="trackList"></div>
+  <div class="grow"></div>
+  <div class="nav" data-nav="student"></div>
+</section>
+
+<!-- ============ مسار المنسوبة ============ -->
+<section class="screen" id="s-dash">
+  <div class="top"><h2>لوحة تحكم صوتك</h2><button class="icon" onclick="go('s-notif')">🔔<span class="dot" id="nDot2" style="display:none"></span></button></div>
+  <div class="card"><b>ملخص اليوم</b><div class="stat" id="dashStat" style="margin-top:8px"></div></div>
+  <h3 style="color:#fff;margin:16px 0 8px;font-size:16px">⚠️ تنبيهات عاجلة</h3>
+  <div class="stack" id="urgent"></div>
+  <div class="stack" style="margin-top:14px">
+    <button class="btn white" onclick="go('s-handle')">معالجة البلاغات</button>
+    <button class="btn white" onclick="go('s-sugm')">إدارة المقترحات</button>
+    <button class="btn white" onclick="go('s-stats')">التقارير والإحصائيات</button>
+  </div>
+  <div class="grow"></div>
+  <div class="nav" data-nav="staff"></div>
+</section>
+
+<section class="screen" id="s-handle">
+  <div class="top"><button class="icon" onclick="go('s-dash')">→</button><h2>معالجة البلاغات</h2></div>
+  <div class="opts" style="margin-bottom:12px" id="hFilter"></div>
+  <div class="stack" id="handleList"></div>
+  <div class="grow"></div>
+  <div class="nav" data-nav="staff"></div>
+</section>
+
+<section class="screen" id="s-detail">
+  <div class="top"><button class="icon" onclick="go('s-handle')">→</button><h2 id="dTitle">بلاغ</h2></div>
+  <div class="stack" id="dBody"></div>
+</section>
+
+<section class="screen" id="s-sugm">
+  <div class="top"><button class="icon" onclick="go('s-dash')">→</button><h2>إدارة المقترحات</h2></div>
+  <div class="stack" id="sugList"></div>
+  <div class="grow"></div>
+  <div class="nav" data-nav="staff"></div>
+</section>
+
+<section class="screen" id="s-stats">
+  <div class="top"><button class="icon" onclick="go('s-dash')">→</button><h2>إحصائيات التطبيق والنشاط</h2></div>
+  <div class="stack" id="statsBody"></div>
+  <div class="grow"></div>
+  <div class="nav" data-nav="staff"></div>
+</section>
+
+<!-- ============ مشترك ============ -->
+<section class="screen" id="s-notif">
+  <div class="top"><button class="icon" onclick="goHome()">→</button><h2>إشعارات لحظية</h2></div>
+  <div class="stack" id="notifList"></div>
+</section>
+
+<section class="screen" id="s-settings">
+  <div class="top"><button class="icon" onclick="goHome()">→</button><h2>الإعدادات</h2></div>
+  <div class="card">
+    <div id="profile" style="font-weight:700;line-height:1.9"></div>
+  </div>
+  <div class="card" style="margin-top:12px" id="privCard">
+    <div class="tgl"><span><b>الهوية المجهولة</b><br><small style="color:#6b8780">تفعيل / إيقاف الإرسال المجهول افتراضيًا</small></span><button class="sw" id="setAnon" onclick="toggleAnon(this)"></button></div>
+    <div class="file">معلوماتك الشخصية مُشفَّرة ولا تظهر للإدارة عند الإرسال المجهول.</div>
+  </div>
+  <div class="card" style="margin-top:12px"><div class="tgl"><span><b>الإشعارات اللحظية</b></span><button class="sw on" onclick="this.classList.toggle('on')"></button></div></div>
+  <div style="height:16px"></div>
+  <button class="btn red" onclick="logout()">تسجيل خروج</button>
+  <div class="grow"></div>
+  <div class="nav" id="setNav"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ---------- الحالة ---------- */
+const LOCS=['الفصل الدراسي','المعمل','المكتبة','المصلى','المقصف','دورات المياه','الساحة','الإدارة','المواقف','أخرى'];
+const BAD=['غبي','حمار','كلب','سخيف'];
+const S={
+  users:[
+    {role:'student',id:'1001',name:'نورة الأحمد',grade:'ثالث متوسط',email:'',pass:'1234'},
+    {role:'staff',id:'E100',name:'أ. سارة العتيبي',dept:'الإدارة',title:'وكيلة',email:'sara@school.edu',pass:'1234'}],
+  reports:[
+    {ref:'S040-ST',owner:'1001',anon:false,desc:'مكيف الفصل لا يعمل منذ يومين',type:'مرافق',loc:'الفصل الدراسي',pri:'عالي',status:'قيد المعالجة',dept:'الصيانة',reply:'تم تحويل الطلب للصيانة',date:'2026-11-12 08:30'},
+    {ref:'S041-ST',owner:'1001',anon:true,desc:'أجهزة المعمل بطيئة جدًا',type:'تقنية',loc:'المعمل',pri:'متوسط',status:'قيد المراجعة',dept:'',reply:'',date:'2026-11-14 10:10'},
+    {ref:'S042-ST',owner:'1002',anon:true,desc:'نقص أدوات النظافة في دورات المياه',type:'مرافق',loc:'دورات المياه',pri:'عالي',status:'قيد المراجعة',dept:'',reply:'',date:'2026-11-16 09:05'},
+    {ref:'S039-ST',owner:'1003',anon:false,desc:'الإضاءة ضعيفة في المكتبة',type:'مرافق',loc:'المكتبة',pri:'منخفض',status:'تم الحل',dept:'الصيانة',reply:'تم تغيير الإضاءة',date:'2026-11-09 11:00'},
+    {ref:'S038-ST',owner:'1004',anon:false,desc:'جهاز العرض في الفصل معطّل',type:'تقنية',loc:'الفصل الدراسي',pri:'متوسط',status:'تم الحل',dept:'التقنية',reply:'',date:'2026-11-08 12:40'},
+    {ref:'S037-ST',owner:'1005',anon:false,desc:'تعارض في جدول حصص الأسبوع',type:'تعليمية',loc:'الإدارة',pri:'متوسط',status:'تم الحل',dept:'الشؤون التعليمية',reply:'',date:'2026-11-05 07:50'}],
+  sugs:[{id:1,owner:'1001',anon:false,text:'إضافة ركن للقراءة في الساحة',cat:'أنشطة',status:'قيد الدراسة'},
+        {id:2,owner:'1006',anon:true,text:'تمديد وقت الفسحة 10 دقائق',cat:'تعليمية',status:'جديد'}],
+  notes:[{to:'student',owner:'1001',text:'تم تحويل بلاغك S040-ST إلى الصيانة'},{to:'staff',text:'بلاغ عاجل جديد S042-ST (دورات المياه)'}],
+  seq:43,me:null,role:null,reg:null,otp:null,ident:false,pri:'منخفض',hFilter:'الكل',cur:null,prev:'s-splash'
+};
+try{const sv=JSON.parse(localStorage.getItem('sawtak')||'null');if(sv&&sv.v===1){S.users=sv.users;S.reports=sv.reports;S.sugs=sv.sugs;S.notes=sv.notes;S.seq=sv.seq}}catch(e){}
+function save(){try{localStorage.setItem('sawtak',JSON.stringify({v:1,users:S.users,reports:S.reports,sugs:S.sugs,notes:S.notes,seq:S.seq}))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function stCls(s){return s==='تم الحل'?'s-done':s==='قيد المعالجة'?'s-proc':'s-rev'}
+function priCls(p){return p==='عالي'?'pri-high':p==='متوسط'?'pri-mid':'pri-low'}
+
+/* ---------- التنقل ---------- */
+const hooks={'s-home':renderHome,'s-track':renderTrack,'s-dash':renderDash,'s-handle':renderHandle,'s-sugm':renderSugm,'s-stats':renderStats,'s-notif':renderNotif,'s-settings':renderSettings,'s-suggest':renderMySug,'s-login':()=>{$('l-err').classList.remove('on');$('l-hint').innerHTML=S.role==='staff'?'تجربة: الرقم الوظيفي <b>E100</b> وكلمة المرور <b>1234</b>':'تجربة: الرقم الدراسي <b>1001</b> وكلمة المرور <b>1234</b>'}};
+function go(id){
+  const cur=document.querySelector('.screen.on');if(cur)S.prev=cur.id;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  $(id).classList.add('on');$(id).scrollTop=0;
+  if(hooks[id])hooks[id]();buildNav();
+}
+function goHome(){go(S.role==='staff'?'s-dash':'s-home')}
+function buildNav(){
+  document.querySelectorAll('.nav[data-nav]').forEach(n=>{
+    const cur=document.querySelector('.screen.on').id;
+    const items=n.dataset.nav==='student'?[['🏠','الرئيسية','s-home'],['📋','بلاغاتي','s-track'],['💡','اقتراح','s-suggest'],['⚙️','الإعدادات','s-settings']]
+      :[['📊','اللوحة','s-dash'],['🛠️','البلاغات','s-handle'],['💬','المقترحات','s-sugm'],['📈','التقارير','s-stats'],['⚙️','الإعدادات','s-settings']];
+    n.innerHTML=items.map(i=>`<button class="${i[2]===cur?'on':''}" onclick="go('${i[2]}')"><b>${i[0]}</b>${i[1]}</button>`).join('');
+  });
+  const sn=$('setNav');if(S.role)sn.innerHTML=S.role==='staff'
+    ?[['📊','اللوحة','s-dash'],['🛠️','البلاغات','s-handle'],['💬','المقترحات','s-sugm'],['📈','التقارير','s-stats'],['⚙️','الإعدادات','s-settings']].map(i=>`<button class="${i[2]==='s-settings'?'on':''}" onclick="go('${i[2]}')"><b>${i[0]}</b>${i[1]}</button>`).join('')
+    :[['🏠','الرئيسية','s-home'],['📋','بلاغاتي','s-track'],['💡','اقتراح','s-suggest'],['⚙️','الإعدادات','s-settings']].map(i=>`<button class="${i[2]==='s-settings'?'on':''}" onclick="go('${i[2]}')"><b>${i[0]}</b>${i[1]}</button>`).join('');
+}
+
+/* ---------- الدخول وإنشاء الحساب ---------- */
+function pickRole(r){S.role=r;$('welcomeTitle').textContent=r==='student'?'مرحبًا بكِ يا طالبة':'مرحبًا بكِ يا منسوبة';go('s-welcome')}
+function doLogin(){
+  const id=$('l-id').value.trim().toLowerCase(),p=$('l-pass').value;
+  const u=S.users.find(u=>u.role===S.role&&(u.id.toLowerCase()===id||(u.email&&u.email.toLowerCase()===id))&&u.pass===p);
+  if(!u){$('l-err').classList.add('on');return}
+  S.me=u;$('l-pass').value='';enter();
+}
+function forgot(){toast('تم إرسال رابط استعادة كلمة المرور (تجريبي)')}
+function enter(){S.ident=false;toast('أهلًا '+S.me.name);go(S.role==='staff'?'s-dash':'s-home')}
+function startRegister(){
+  if(!S.role){go('s-role');return}
+  const st=S.role==='student';
+  $('regTitle').textContent=st?'إنشاء حساب طالبة جديد':'نموذج المنسوبة';
+  const f=(id,l,ph,t)=>`<div><label>${l}</label><input id="${id}" type="${t||'text'}" placeholder="${ph||''}"></div>`;
+  $('regForm').innerHTML=(st?
+    f('r-name','الاسم الكامل','ادخلي اسمك الثلاثي')+f('r-id','الرقم الدراسي','مثال: 1010')+
+    `<div><label>الصف / المرحلة</label><select id="r-grade"><option>أول متوسط</option><option>ثاني متوسط</option><option>ثالث متوسط</option><option>أول ثانوي</option><option>ثاني ثانوي</option><option>ثالث ثانوي</option></select></div>`+
+    f('r-email','البريد الإلكتروني المدرسي (اختياري)','name@school.edu','email')+f('r-code','كود المدرسة','ادخلي كود المدرسة الخاص بك')
+    :f('r-name','الاسم الكامل')+f('r-id','الرقم الوظيفي','مثال: E200')+
+    `<div><label>القسم / الإدارة</label><select id="r-dept"><option>الإدارة</option><option>الشؤون التعليمية</option><option>الصيانة</option><option>التقنية</option><option>الإرشاد الطلابي</option></select></div>`+
+    f('r-title','المسمى الوظيفي')+f('r-email','البريد الرسمي','name@school.edu','email')+f('r-code','كود المدرسة','ادخلي كود المدرسة'))
+    +f('r-pass','كلمة المرور','','password')+f('r-pass2','تأكيد كلمة المرور','','password')
+    +`<div class="err" id="r-err"></div><button class="btn dark" onclick="submitRegister()">إنشاء الحساب</button><button class="link" onclick="go('s-login')">لديك حساب بالفعل؟ سجلي دخول</button>`;
+  go('s-register');
+}
+function submitRegister(){
+  const v=id=>($(id)?$(id).value.trim():''),st=S.role==='student',e=$('r-err');
+  const fail=m=>{e.textContent=m;e.classList.add('on')};
+  if(!v('r-name')||!v('r-id')||!v('r-code'))return fail('أكملي الحقول المطلوبة (الاسم، الرقم، كود المدرسة).');
+  if(!st&&(!v('r-title')||!v('r-email')))return fail('أكملي المسمى الوظيفي والبريد الرسمي.');
+  if(v('r-email')&&!/^\S+@\S+\.\S+$/.test(v('r-email')))return fail('صيغة البريد غير صحيحة.');
+  if(v('r-pass').length<4)return fail('كلمة المرور يجب ألا تقل عن 4 خانات.');
+  if(v('r-pass')!==v('r-pass2'))return fail('كلمتا المرور غير متطابقتين.');
+  if(S.users.some(u=>u.role===S.role&&u.id.toLowerCase()===v('r-id').toLowerCase()))return fail('هذا الرقم مسجّل مسبقًا.');
+  S.reg=st?{role:'student',id:v('r-id'),name:v('r-name'),grade:v('r-grade'),email:v('r-email'),pass:v('r-pass')}
+          :{role:'staff',id:v('r-id'),name:v('r-name'),dept:v('r-dept'),title:v('r-title'),email:v('r-email'),pass:v('r-pass')};
+  sendOtp();$('agree').checked=false;$('v-err').classList.remove('on');
+  document.querySelectorAll('#otp input').forEach(i=>i.value='');go('s-verify');
+}
+function sendOtp(){S.otp=String(1000+Math.floor(Math.random()*9000));$('otpHint').innerHTML='رمز التجربة: <b>'+S.otp+'</b> (في التطبيق الفعلي يصل للبريد)'}
+function resendOtp(){sendOtp();toast('تمت إعادة إرسال الرمز')}
+function confirmOtp(){
+  const code=[...document.querySelectorAll('#otp input')].map(i=>i.value).join(''),e=$('v-err');
+  const fail=m=>{e.textContent=m;e.classList.add('on')};
+  if(code!==S.otp)return fail('الرمز غير صحيح. أعيدي إرسال الرمز وحاولي مجددًا.');
+  if(!$('agree').checked)return fail('يرجى الموافقة على الشروط وسياسة الخصوصية للمتابعة.');
+  S.users.push(S.reg);S.me=S.reg;S.reg=null;save();toast('تم إنشاء الحساب');enter();
+}
+document.addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('#otp')&&t.value){const n=t.nextElementSibling;if(n)n.focus()}});
+function logout(){S.me=null;S.role=null;toast('تم تسجيل الخروج');go('s-splash')}
+
+/* ---------- مسار الطالبة ---------- */
+function mine(){return S.reports.filter(r=>r.owner===S.me.id)}
+function renderHome(){
+  if(!S.me||S.role!=='student')return;
+  $('homeHello').textContent='أهلًا '+S.me.name.split(' ')[0]+' 👋';
+  const m=mine();
+  $('homeStat').innerHTML=[['قيد المراجعة','قيد المراجعة'],['قيد المعالجة','قيد المعالجة'],['تم الحل','تم الحل']].map(x=>`<div><b>${m.filter(r=>r.status===x[0]).length}</b><span>${x[1]}</span></div>`).join('');
+  $('homeRecent').innerHTML=m.slice(-3).reverse().map(repItem).join('')||'<div class="card">لا توجد بلاغات بعد</div>';
+  const n=S.notes.filter(x=>x.to==='student'&&x.owner===S.me.id).length;$('nDot1').style.display=n?'block':'none';$('nDot1').textContent=n;
+}
+function repItem(r){return `<div class="item" onclick="go('s-track')"><div class="row"><b style="flex:2">${esc(r.desc)}</b><span class="badge ${stCls(r.status)}" style="flex:none">${r.status}</span></div><small>${r.ref} · ${r.type} · ${r.loc} · <span class="${priCls(r.pri)}">${r.pri}</span></small></div>`}
+function openNewReport(){
+  $('n-desc').value='';$('n-type').value='';$('n-err').classList.remove('on');$('n-file').value='';$('n-fileName').textContent='';
+  $('n-loc').innerHTML='<option value="">اختاري الموقع…</option>'+LOCS.map(l=>`<option>${l}</option>`).join('');
+  const d=new Date(Date.now()+3*3600e3).toISOString();$('n-date').value=d.slice(0,10);$('n-time').value=d.slice(11,16);
+  setIdent(!!S.me.anonDefault);setPri(document.querySelector(".p-low"));go("s-new");
+}
+function setIdent(a){S.ident=a;$('id-name').classList.toggle('sel',!a);$('id-anon').classList.toggle('sel',a)}
+function setPri(el){document.querySelectorAll('[data-p]').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');S.pri=el.dataset.p}
+$('n-file').addEventListener('change',e=>{$('n-fileName').textContent=e.target.files[0]?'📎 '+e.target.files[0].name:''});
+function bad(t){return BAD.some(w=>t.includes(w))}
+function submitReport(){
+  const d=$('n-desc').value.trim(),e=$('n-err');
+  const fail=m=>{e.textContent=m;e.classList.add('on')};
+  if(d.length<5)return fail('اكتبي وصفًا واضحًا للمشكلة.');
+  if(!$('n-type').value)return fail('تحديد نوع المشكلة إجباري.');
+  if(!$('n-loc').value)return fail('تحديد موقع المشكلة إجباري.');
+  if(bad(d))return fail('تم رصد ألفاظ غير لائقة. يرجى تعديل النص.');
+  const ref='S'+String(S.seq++).padStart(3,'0')+'-ST';
+  S.reports.push({ref,owner:S.me.id,anon:S.ident,desc:d,type:$('n-type').value,loc:$('n-loc').value,pri:S.pri,status:'قيد المراجعة',dept:'',reply:'',file:$('n-file').files[0]?.name||'',date:$('n-date').value+' '+$('n-time').value});
+  S.notes.push({to:'staff',text:`بلاغ جديد ${ref} (${$('n-loc').value}) – أهمية ${S.pri}`});
+  save();$('refNo').textContent=ref;go('s-done');
+}
+function renderTrack(){
+  if(!S.me||S.role!=='student')return;
+  const q=($('t-q').value||'').trim();
+  const l=mine().filter(r=>!q||r.ref.toLowerCase().includes(q.toLowerCase())||r.desc.includes(q)).reverse();
+  const steps=['قيد المراجعة','قيد المعالجة','تم الحل'];
+  $('trackList').innerHTML=l.map(r=>`<div class="item" style="cursor:default"><div class="row"><b style="flex:2">${esc(r.desc)}</b><span class="badge ${stCls(r.status)}" style="flex:none">${r.status}</span></div>
+    <small>${r.ref} · ${r.type} · ${r.loc} · ${r.date}${r.anon?' · 🕶️ مجهول':''}</small>
+    <div class="tl">${steps.map((s,i)=>`<i class="${i<=steps.indexOf(r.status)?'on':''}"></i>`).join('')}</div>
+    ${r.reply?`<div class="file">💬 رد الإدارة: ${esc(r.reply)}</div>`:''}</div>`).join('')||'<div class="card">لا توجد نتائج</div>';
+}
+function sendSuggestion(){
+  const t=$('sg-text').value.trim(),e=$('sg-err');
+  if(t.length<5){e.textContent='اكتبي الاقتراح أولًا.';e.classList.add('on');return}
+  if(bad(t)){e.textContent='تم رصد ألفاظ غير لائقة.';e.classList.add('on');return}
+  e.classList.remove('on');
+  S.sugs.push({id:Date.now(),owner:S.me.id,anon:$('sg-anon').classList.contains('on'),text:t,cat:$('sg-cat').value,status:'جديد'});
+  S.notes.push({to:'staff',text:'اقتراح جديد في بنك المقترحات'});
+  $('sg-text').value='';save();renderMySug();toast('وصل اقتراحك للإدارة 💡');
+}
+function renderMySug(){if(!S.me||S.role!=='student')return;
+  $('mySug').innerHTML=S.sugs.filter(s=>s.owner===S.me.id).reverse().map(s=>`<div class="item" style="cursor:default"><b>${esc(s.text)}</b><br><small>${s.cat} · ${s.status}</small></div>`).join('')||'<div class="card">لا توجد اقتراحات بعد</div>'}
+
+/* ---------- مسار المنسوبة ---------- */
+function who(r){return r.anon?'مجهولة':(S.users.find(u=>u.id===r.owner)?.name||('طالبة #'+r.owner))}
+function renderDash(){
+  if(!S.me||S.role!=='staff')return;
+  const R=S.reports,open=R.filter(r=>r.status!=='تم الحل');
+  $('dashStat').innerHTML=[[R.length,'إجمالي البلاغات'],[open.filter(r=>r.pri==='عالي').length,'تنبيهات عاجلة'],[S.sugs.filter(s=>s.status==='جديد').length,'مقترحات جديدة']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('urgent').innerHTML=open.filter(r=>r.pri==='عالي').map(r=>`<div class="item" onclick="openDetail('${r.ref}')"><b>${esc(r.desc)}</b><br><small>${r.ref} · ${r.loc} · ${who(r)}</small></div>`).join('')||'<div class="card">لا توجد تنبيهات عاجلة ✅</div>';
+  const n=S.notes.filter(x=>x.to==='staff').length;$('nDot2').style.display=n?'block':'none';$('nDot2').textContent=n;
+}
+function renderHandle(){
+  const F=['الكل','قيد المراجعة','قيد المعالجة','تم الحل'];
+  $('hFilter').innerHTML=F.map(f=>`<div class="opt ${S.hFilter===f?'sel':''}" style="font-size:12px;color:${S.hFilter===f?'':'#fff'};background:${S.hFilter===f?'':'#ffffff30'};border-color:transparent" onclick="S.hFilter='${f}';renderHandle()">${f}</div>`).join('');
+  const l=S.reports.filter(r=>S.hFilter==='الكل'||r.status===S.hFilter).slice().reverse();
+  $('handleList').innerHTML=l.map(r=>`<div class="item" onclick="openDetail('${r.ref}')"><div class="row"><b style="flex:2">${esc(r.desc)}</b><span class="badge ${stCls(r.status)}" style="flex:none">${r.status}</span></div><small>${r.ref} · ${r.type} · ${r.loc} · <span class="${priCls(r.pri)}">${r.pri}</span> · ${who(r)}</small></div>`).join('')||'<div class="card">لا توجد بلاغات</div>';
+}
+function openDetail(ref){
+  const r=S.reports.find(x=>x.ref===ref);S.cur=ref;$('dTitle').textContent='بلاغ '+ref;
+  $('dBody').innerHTML=`<div class="card stack"><b style="font-size:17px">${esc(r.desc)}</b>
+    <div class="file">النوع: ${r.type} · الموقع: ${r.loc} · الأهمية: <span class="${priCls(r.pri)}">${r.pri}</span><br>المرسلة: <b>${who(r)}</b> · ${r.date}${r.file?'<br>📎 '+esc(r.file):''}</div>
+    <div><label>تغيير الحالة</label><select id="d-st">${['قيد المراجعة','قيد المعالجة','تم الحل'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div><label>توجيه للقسم</label><select id="d-dept">${['','الصيانة','التقنية','الشؤون التعليمية','النظافة','الإرشاد الطلابي'].map(s=>`<option ${s===r.dept?'selected':''} value="${s}">${s||'— اختاري القسم —'}</option>`).join('')}</select></div>
+    <div><label>كتابة الرد النهائي</label><textarea id="d-reply">${esc(r.reply)}</textarea></div>
+    <button class="btn dark" onclick="saveDetail()">حفظ وإرسال إشعار</button></div>`;
+  go('s-detail');
+}
+function saveDetail(){
+  const r=S.reports.find(x=>x.ref===S.cur),old=r.status;
+  r.status=$('d-st').value;r.dept=$('d-dept').value;r.reply=$('d-reply').value.trim();
+  if(r.status!==old||r.reply)S.notes.push({to:'student',owner:r.owner,text:`بلاغك ${r.ref}: الحالة الآن «${r.status}»`+(r.reply?` – ${r.reply}`:'')});
+  save();toast('تم الحفظ وإشعار الطالبة');go('s-handle');
+}
+function renderSugm(){
+  $('sugList').innerHTML=S.sugs.slice().reverse().map(s=>`<div class="item" style="cursor:default"><b>${esc(s.text)}</b><br><small>${s.cat} · ${s.anon?'مجهولة':(S.users.find(u=>u.id===s.owner)?.name||'طالبة')} · <span class="badge s-rev">${s.status}</span></small>
+    <div class="row" style="margin-top:8px"><button class="btn sm dark" onclick="setSug(${s.id},'مقبول')">اعتماد</button><button class="btn sm orange" onclick="setSug(${s.id},'قيد الدراسة')">قيد الدراسة</button><button class="btn sm red" onclick="setSug(${s.id},'مرفوض')">رفض</button></div></div>`).join('')||'<div class="card">لا توجد مقترحات</div>';
+}
+function setSug(id,st){const s=S.sugs.find(x=>x.id===id);s.status=st;S.notes.push({to:'student',owner:s.owner,text:`اقتراحك أصبح «${st}»`});save();renderSugm();toast('تم: '+st)}
+function renderStats(){
+  const R=S.reports,n=R.length||1,types=['تقنية','تعليمية','مرافق'],cols=['#3b82c4','#43a35a','#f0a32a'];
+  const cnt=types.map(t=>R.filter(r=>r.type===t).length);
+  let off=0;const C=2*Math.PI*40;
+  const arcs=cnt.map((c,i)=>{const len=c/n*C,s=`<circle r="40" cx="60" cy="60" fill="none" stroke="${cols[i]}" stroke-width="22" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len;return s}).join('');
+  const days=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],wk=[4,7,5,9,6,10,3];
+  const locs={};R.forEach(r=>locs[r.loc]=(locs[r.loc]||0)+1);const top=Object.entries(locs).sort((a,b)=>b[1]-a[1])[0];
+  const mx=Math.max(...wk),pts=wk.map((v,i)=>`${10+i*46.7},${80-v/mx*65}`).join(' ');
+  $('statsBody').innerHTML=`<div class="card"><b>توزيع البلاغات حسب النوع</b>
+    <div class="row" style="margin-top:8px"><svg viewBox="0 0 120 120" style="max-width:130px">${arcs}</svg>
+    <div style="flex:1.2">${types.map((t,i)=>`<div style="font-weight:700;font-size:14px"><span style="color:${cols[i]}">●</span> ${t} (${Math.round(cnt[i]/n*100)}%)</div>`).join('')}</div></div></div>
+    <div class="card"><b>نشاط الإضافة الأسبوعي</b><svg viewBox="0 0 300 100" style="width:100%"><polyline points="${pts}" fill="none" stroke="#3b82c4" stroke-width="3"/>${wk.map((v,i)=>`<circle cx="${10+i*46.7}" cy="${80-v/mx*65}" r="3.5" fill="#3b82c4"/><text x="${10+i*46.7}" y="96" font-size="8" text-anchor="middle" fill="#5b7a72">${days[i]}</text>`).join('')}</svg></div>
+    <div class="stat"><div><b>${R.length}</b><span>إجمالي البلاغات</span></div><div><b>${R.filter(r=>r.status==='تم الحل').length}</b><span>تم حلها</span></div><div><b>${R.filter(r=>r.status!=='تم الحل').length}</b><span>قيد المعالجة</span></div></div>
+    <div class="card"><b>أكثر الأماكن تكرارًا للبلاغات</b><div style="margin-top:6px;font-weight:700">${top?top[0]+' ('+top[1]+' بلاغ)':'—'}</div>
+    ${Object.entries(locs).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>`<div style="font-size:13px;margin-top:6px">${k}<div class="bar"><i style="width:${v/R.length*100}%"></i></div></div>`).join('')}</div>`;
+}
+
+/* ---------- مشترك ---------- */
+function renderNotif(){
+  const l=S.notes.filter(n=>n.to===S.role&&(S.role==='staff'||n.owner===S.me.id)).slice().reverse();
+  $('notifList').innerHTML=l.map(n=>`<div class="card">🔔 ${esc(n.text)}</div>`).join('')||'<div class="card">لا توجد إشعارات</div>';
+  const dd=S.role==='staff'?'nDot2':'nDot1';$(dd).style.display='none';
+  S.notes=S.notes.filter(n=>!(n.to===S.role&&(S.role==='staff'||n.owner===S.me.id)));save();
+}
+function renderSettings(){
+  if(!S.me)return;const u=S.me;
+  $('profile').innerHTML=`👤 ${esc(u.name)}<br>🆔 ${esc(u.id)}<br>`+(S.role==='student'?`🎓 ${esc(u.grade||'')}<br>`:`🏢 ${esc(u.dept||'')} – ${esc(u.title||'')}<br>`)+(u.email?`✉️ ${esc(u.email)}`:'');
+  $('privCard').style.display=S.role==='student'?'block':'none';
+  $('setAnon').classList.toggle('on',!!u.anonDefault);
+}
+function toggleAnon(b){b.classList.toggle('on');S.me.anonDefault=b.classList.contains('on');toast(S.me.anonDefault?'الإرسال المجهول مفعّل':'الإرسال المجهول متوقف')}
+buildNav();
+</script>
+</body>
+</html>
